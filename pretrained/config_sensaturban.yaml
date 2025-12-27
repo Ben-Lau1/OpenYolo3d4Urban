@@ -1,0 +1,23 @@
+openyolo3d:
+  frequency: 1                    # 使用所有帧（如果需要加速可以设置为5或10）
+  vis_depth_threshold: 0.1        # 深度可见性阈值，城市场景可以使用稍微大一点的值
+  depth_scale: 1000.0            # 深度图缩放因子（SENSATURBAN通常为1000.0，表示毫米到米的转换）
+  topk: 40
+  topk_per_image: -1
+
+network2d:
+  # SENSATURBAN城市场景的常见类别，你可以根据需要修改
+  text_prompts: ["building", "road", "vehicle", "car", "tree", "person", "pole", "traffic sign", "fence", "wall", "ground", "vegetation", "bus", "truck", "bicycle", "motorcycle", "bench", "trash bin", "street light", "crosswalk"]
+  topk: 100
+  th: 0.1                        # 2D检测置信度阈值
+  nms: 0.3
+  use_amp: False
+  pretrained_path: "pretrained/checkpoints/yolo_world_v2_x_obj365v1_goldg_cc3mlite_pretrain_1280ft-14996a36.pth"
+  config_path: "pretrained/configs/yolo_world_v2_x_vlpan_bn_2e-3_100e_4x8gpus_obj365v1_goldg_train_lvis_minival.py"
+
+network3d:
+  pretrained_path: "pretrained/checkpoints/scannet200_val.ckpt"
+  th: 0.02                       # 3D mask置信度阈值
+  nms: 0.1
+  is_gt: False
+
